@@ -1,0 +1,29 @@
+# --- Segurança (CRÍTICO) ---
+.env
+.env.local
+secrets.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+
+# --- Docker ---
+.docker/
+
+# --- IDEs e Sistema ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Dados Locais (Opcional) ---
+# Se você tiver arquivos CSV ou SQL dump na raiz, descomente abaixo:
+# *.csv
+# *.sql

@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. O Banco de Dados (PostgreSQL)
+  db:
+    image: postgres:15
+    container_name: mira_db
+    restart: always
+    environment:
+      # O Docker pega os valores do arquivo .env automaticamente aqui
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      # Isso garante que seus dados não sumam se você desligar o container
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. A Aplicação MIRA (Seus Scripts)
+  app:
+    build: .
+    container_name: mira_app
+    # Carrega todas as variáveis do .env para dentro do Python
+    env_file:
+      - .env
+    volumes:
+      # Sincroniza sua pasta atual com o container (Hot Reload)
+      # Assim você edita o código no Windows e ele muda no Docker na hora
+      - .:/app
+    depends_on:
+      - db
+    # Comando para manter o container vivo (você entra nele depois para rodar os scripts)
+    command: tail -f /dev/null
+
+volumes:
+  postgres_data:
